@@ -1,0 +1,1 @@
+window.SmartWebOS = window.UltimateAndroid;

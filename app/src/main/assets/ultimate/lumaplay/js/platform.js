@@ -1,0 +1,1 @@
+window.LumaWebOS = window.UltimateAndroid;

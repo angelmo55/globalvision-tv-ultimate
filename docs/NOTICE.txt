@@ -1,0 +1,10 @@
+GlobalVision TV Ultimate 2.1.7 - Android / Google TV.
+Native video: AndroidX Media3 / ExoPlayer 1.5.1, Apache License 2.0.
+Catalog interfaces and providers preserved from the owner's supplied 2.1.3 source.
+VLC is an optional external application and is not bundled.
+Development APK retains the dedicated signature from the prior 2.1.3 build.
+No claim of playback verification on a physical device.
+
+Google Cast Sender SDK / Google Play services 22.1.0: Google SDK terms apply.
+https://developers.google.com/cast/docs/terms
+DLNA controller implements UPnP MediaRenderer / AVTransport interoperability; no DLNA certification claim.

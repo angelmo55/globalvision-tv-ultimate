@@ -1,0 +1,39 @@
+GlobalVision TV Ultimate 2.1.7 — Android / Google TV
+
+INCLUDED
+- Real Google Cast sender using the official framework and default receiver.
+- DLNA MediaRenderer discovery and AVTransport / RenderingControl commands.
+- Cast entry on the selector, GlobalVision, LumaPlay, FenixFlix and native player.
+- Remote play/pause, seek for supported VOD, source changes, channel/episode
+  navigation, receiver volume when available and stop/disconnect.
+- Provider-header HTTP/HLS relay on the phone when needed, with foreground
+  notification, receiver address restriction and session-scoped URL tickets.
+- HLS playlist/key/segment rewriting, byte ranges, HEAD and CORS support.
+- Existing category browser, TMDB artwork, EPG, native bottom controls, VLC,
+  source recovery, local playback and profile history are preserved.
+
+VERIFICATION
+- Android compilation, packaged classes/resources, signing and metadata checked.
+- Cast buttons dispatch the native bridge in all three profiles and the selector.
+- Simulated renderer: device parsing, SetAVTransportURI / Play / Pause fault /
+  Seek / GetPositionInfo / SetVolume and escaped DIDL metadata checked.
+- Real socket tests: HLS and provider headers, range forwarding, GET-backed HEAD,
+  CORS preflight, cross-origin credential stripping, forbidden URL rejection,
+  and selected-receiver IP restriction checked.
+- Existing three-profile bridge, categories, EPG, image cache, native HTTP,
+  source fallback and resume regression tests passed.
+
+LIMITS
+No physical Android phone / Google Cast / DLNA television was connected.
+Multicast discovery on the user's Wi-Fi and actual receiver decoding still need
+on-device verification. A compatible receiver and same Wi-Fi are required.
+The feature does not make every Smart TV a receiver. Codec/source/server
+restrictions still apply. Header-protected DASH, DRM setup and transcoding are
+not implemented. The UI reports failures and provides source selection.
+For relayed sources the phone must remain running and connected to Wi-Fi.
+
+PRIMARY REFERENCES
+https://fonte.example.invalid/cast/docs/android_sender/integrate
+https://fonte.example.invalid/cast/docs/media
+https://github.com/sonydevworld/audio_control_api_examples/blob/master/DLNA/AVTransport/play_file.adoc
+https://fonte.example.invalid/specs/av/UPnP-av-AVTransport-v1-Service.pdf

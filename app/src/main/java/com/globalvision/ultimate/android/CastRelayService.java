@@ -1,0 +1,9 @@
+package com.globalvision.ultimate.android;
+import android.app.*;import android.os.*;import android.content.*;import android.net.wifi.WifiManager;
+/** Keeps the phone-hosted header relay available while the screen is off. */
+public final class CastRelayService extends Service {
+ PowerManager.WakeLock wake;WifiManager.WifiLock wifi;
+ @Override public int onStartCommand(Intent intent,int flags,int id){if(Build.VERSION.SDK_INT>=26){NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);nm.createNotificationChannel(new NotificationChannel("cast-relay","Transmissão para a TV",NotificationManager.IMPORTANCE_LOW));}PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,RemoteControlActivity.class),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,"cast-relay"):new Notification.Builder(this);Notification n=b.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("GlobalVision · Transmitindo para a TV").setContentText("O celular está encaminhando a fonte. Toque para controlar ou desconectar.").setContentIntent(open).setOngoing(true).build();if(Build.VERSION.SDK_INT>=29)startForeground(217,n,android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);else startForeground(217,n);if(wake==null){wake=((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"GlobalVision:CastRelay");wake.acquire(6*60*60*1000L);WifiManager wm=(WifiManager)getApplicationContext().getSystemService(WIFI_SERVICE);if(wm!=null){wifi=wm.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF,"GlobalVisionCast");wifi.acquire();}}return START_NOT_STICKY;}
+ @Override public IBinder onBind(Intent i){return null;}
+ @Override public void onDestroy(){if(wake!=null&&wake.isHeld())wake.release();if(wifi!=null&&wifi.isHeld())wifi.release();super.onDestroy();}
+}

@@ -1,0 +1,31 @@
+GlobalVision TV Ultimate 2.1.5 — Android / Google TV
+
+Changed:
+- Replaced the top toolbar and stock controls with a translucent bottom overlay.
+- Added custom vector buttons and a horizontally scrollable row on narrow screens.
+- Main player remains native ExoPlayer / Media3; VLC remains an external alternative.
+- Retained provider-supplied request headers in FenixFlix.
+- Removed the speculative Range/HEAD validation request before playback.
+- Added response-based HLS/DASH detection for extensionless URLs.
+- Added bounded alternate-source recovery for HTTP failures, decoder failures and startup stalls.
+- Preserved package, signing certificate, profiles, catalogs and native progress callbacks.
+
+Verification:
+- All three real JavaScript profile launch paths exercised with native bridge fixtures.
+- Luma resume/history and episode advancement checked.
+- Fenix source headers and progress return checked.
+- GlobalVision channel alternatives checked.
+- Header policy, MIME sniffing and bounded fallback tests passed.
+- Local HTTP/HLS/header/Range relay tests passed.
+- Compiled against Android SDK 35, min API 23, target API 34.
+- Final APK signing certificate matches versions 2.1.3 / 2.1.4.
+
+Provider check on December 4, 2026:
+The configured FenixFlix manifest and sample catalog responded HTTP 200.
+The sample title resolver returned 13 published sources.
+Normal GET requests to the first three sources returned 200, 403 and 401 respectively.
+This confirms that some server refusals are real. Another source may work, but
+changing the player cannot guarantee that every provider URL will be accessible.
+
+No physical Android phone / Google TV or emulator was connected during this build.
+Actual decoder and stream compatibility must be confirmed on the target device.

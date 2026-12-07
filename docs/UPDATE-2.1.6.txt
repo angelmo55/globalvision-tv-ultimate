@@ -1,0 +1,30 @@
+GlobalVision TV Ultimate 2.1.6 — Android / Google TV
+
+LumaPlay:
+- Left category column and searchable grids for films, series, anime and doramas.
+- Live categories with channel counts, all channels, favorites and history.
+- Native live TV preview: channel list, playing video and current/next EPG.
+- Fullscreen uses the same player. OK opens channels over playback; selecting a
+  channel changes the stream without returning to the catalogue.
+- Fullscreen channel/program notice hides after five seconds.
+- Preserved movie/episode resume and added selected live channel history.
+
+Artwork:
+- Native bounded disk cache for LumaPlay and FenixFlix poster/logo requests.
+- Missing covers can use TMDB enrichment without requiring focus.
+- FenixFlix detail poster uses the same cached-image path as the grid.
+- Actual image formats are detected; HTML/error responses are not cached.
+
+Validation:
+- Native Java compilation and APK resources/signature verification.
+- All three real profile playback controllers exercised by bridge tests.
+- Luma category/filter/channel queue/header/history regression tests passed.
+- Current/next EPG, aliases and Sao Paulo time tests passed.
+- Downloaded History guide page parsed successfully.
+- Local image cache reuse and invalid-image rejection tests passed.
+- Previous network, source recovery and resume tests passed.
+- Live TMDB sample poster downloaded HTTP 200; channel and artwork catalogs
+  also downloaded successfully. Provider source addresses remain unchanged.
+
+No physical Android / Google TV device was connected. Native TV remote focus,
+video preview sizing and actual device playback still need on-device confirmation.

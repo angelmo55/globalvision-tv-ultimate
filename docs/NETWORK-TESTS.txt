@@ -1,0 +1,1 @@
+PASS: native HTTP text, HLS rewriting, header forwarding and Range response
